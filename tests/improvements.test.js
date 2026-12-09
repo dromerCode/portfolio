@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { projectCardHTML } from '../site/js/render.js';
-import { radarSVG, radarListHTML, levelValue } from '../site/js/radar.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const html = read('site/index.html');
@@ -50,17 +49,16 @@ test('every project has media and a learned line in both languages', () => {
   }
 });
 
-// 6 · radar sin porcentajes
-test('radar uses focus levels, not percentages', () => {
-  assert.ok(levelValue('main') > levelValue('secondary') && levelValue('secondary') > levelValue('learning'));
-  assert.equal(levelValue('nonsense'), 0);
-  const skills = json('site/data/profile.json').skills;
-  for (const s of skills) assert.ok(['main', 'secondary', 'learning'].includes(s.level), s.es);
-  const list = radarListHTML(skills, 'es');
-  assert.doesNotMatch(list, /\/100/);
-  assert.match(list, /FRONTEND: principal/);
-  assert.doesNotMatch(radarSVG(skills, 'en'), /NaN/);
-  assert.match(html, /data-i18n="radar\.caption"/);
+// 6 · el radar de skills se sustituye por la ponencia
+test('home features the AI congress talk instead of a skills radar', () => {
+  assert.doesNotMatch(html, /id="radar"|radar\.caption/);
+  assert.match(html, /<div class="dossier__talk">[\s\S]*?<use href="#i-mic"\/>/);
+  assert.match(html, /<symbol id="i-mic"/);
+  for (const lang of ['es', 'en']) {
+    const d = json(`site/i18n/${lang}.json`);
+    for (const k of ['talk.k', 'talk.title', 'talk.text', 'talk.meta']) assert.ok(d[k], `${lang}:${k}`);
+    assert.match(d['talk.title'], /ANDALU/);
+  }
 });
 
 // 7 · bio legible
@@ -95,11 +93,11 @@ test('repo README describes the project with a screenshot', () => {
 });
 
 // 10 · proyectos de clase en formación
-test('class projects move to education: projects are pocketpanel, subtrack, tabmon and cicd', () => {
+test('projects are pocketpanel, subtrack, tabmon and cicd; DAW lists class stack without weak examples', () => {
   assert.deepEqual(json('site/data/projects.json').map((p) => p.id), ['pocketpanel', 'subtrack', 'tabmon', 'cicd']);
   const daw = json('site/data/timeline.json')[0];
   for (const lang of ['es', 'en']) {
-    assert.match(daw[lang].detail, /juegoNaves/);
-    assert.match(daw[lang].detail, /PHP/);
+    assert.doesNotMatch(daw[lang].detail, /juegoNaves|desde cero|from scratch/);
+    assert.match(daw[lang].detail, /PHP \(Symfony\)/);
   }
 });

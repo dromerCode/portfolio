@@ -18,9 +18,9 @@ test('projects are in the agreed order and pocketpanel/subtrack/tabmon link to t
   for (const p of projects) assert.ok(p.es.desc && p.en.desc, p.id);
 });
 
-test('timeline: degree in progress first, then internship, then Erasmus+', () => {
+test('timeline: degree in progress first, then talk, internship and Erasmus+', () => {
   const timeline = JSON.parse(read('site/data/timeline.json'));
-  assert.deepEqual(timeline.slice(0, 3).map((e) => e.es.type), ['EN CURSO', 'PRÁCTICAS', 'ERASMUS+']);
+  assert.deepEqual(timeline.slice(0, 4).map((e) => e.es.type), ['EN CURSO', 'PONENCIA', 'PRÁCTICAS', 'ERASMUS+']);
 });
 
 test('"working on" box lists pocketpanel and tabmon with repo links and descriptions', () => {

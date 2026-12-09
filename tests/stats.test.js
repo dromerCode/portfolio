@@ -17,7 +17,7 @@ test('signature box is replaced by four quick stats', () => {
   const box = html.match(/<div class="box side-box side-box--stats">([\s\S]*?)<\/dl>/)?.[1] ?? '';
   const stats = [...box.matchAll(/<div class="stat">\s*<dt class="stat__value"[^>]*>([^<]+)<\/dt>\s*<dd class="stat__label" data-i18n="(stats\.[a-z]+)">/g)];
   assert.equal(stats.length, 4);
-  assert.match(box, /data-years-since="2020-07"/);
+  assert.doesNotMatch(box, /data-years-since|stats\.years/);
   for (const lang of ['es', 'en']) {
     const d = JSON.parse(read(`site/i18n/${lang}.json`));
     for (const [, , key] of stats) assert.ok(d[key], `${lang}:${key}`);
@@ -34,13 +34,10 @@ test('nothing claims tabmon is published on the AUR (not released yet)', () => {
   for (const f of files) assert.doesNotMatch(read(f), /\bAUR\b/i, f);
 });
 
-test('stats focus on programming: languages and own apps in production', () => {
-  assert.match(html, /<dt class="stat__value">5<\/dt>\s*<dd class="stat__label" data-i18n="stats\.languages">/);
-  assert.match(html, /<dt class="stat__value">3<\/dt>\s*<dd class="stat__label" data-i18n="stats\.projects">PROYECTOS REALIZADOS</);
-  assert.equal(JSON.parse(read('site/i18n/en.json'))['stats.projects'], 'PROJECTS COMPLETED');
-  assert.doesNotMatch(html, /stats\.(containers|storage)/);
-  for (const lang of ['es', 'en']) {
-    const d = JSON.parse(read(`site/i18n/${lang}.json`));
-    assert.ok(!('stats.containers' in d) && !('stats.storage' in d), lang);
-  }
+test('stats are checkable facts: public projects, containers, talk and English', () => {
+  const projects = JSON.parse(read('site/data/projects.json'));
+  assert.match(html, new RegExp(`<dt class="stat__value">${projects.length}<\\/dt>\\s*<dd class="stat__label" data-i18n="stats\\.projects">PROYECTOS PÚBLICOS<`));
+  assert.match(html, /<dt class="stat__value">40\+<\/dt>\s*<dd class="stat__label" data-i18n="stats\.containers">/);
+  assert.match(html, /<dt class="stat__value">1<\/dt>\s*<dd class="stat__label" data-i18n="stats\.talks">/);
+  assert.equal(JSON.parse(read('site/i18n/en.json'))['stats.projects'], 'PUBLIC PROJECTS');
 });

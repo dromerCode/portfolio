@@ -5,12 +5,26 @@
     "es": {
       "text": "Grado Superior en Desarrollo de Aplicaciones Web · IES Politécnico Hermenegildo Lanz",
       "type": "EN CURSO",
-      "detail": "Desarrollo web en cliente y servidor, bases de datos, despliegue y diseño de interfaces. Proyectos de clase: juegoNaves, un shooter espacial en Java hecho en equipo, y un curso de PHP desde cero."
+      "detail": "Desarrollo web en cliente y servidor, bases de datos, despliegue y diseño de interfaces. Proyectos de clase en Java, PHP (Symfony) y React."
     },
     "en": {
       "text": "Higher Technical Degree in Web Application Development · IES Politécnico Hermenegildo Lanz",
       "type": "IN PROGRESS",
-      "detail": "Client and server web development, databases, deployment and interface design. Class projects: juegoNaves, a space shooter in Java built as a team, and a PHP course from scratch."
+      "detail": "Client and server web development, databases, deployment and interface design. Class projects in Java, PHP (Symfony) and React."
+    }
+  },
+  {
+    "period": "2026",
+    "led": false,
+    "es": {
+      "text": "Ponente · IV Congreso de Inteligencia Artificial de Andalucía",
+      "type": "PONENCIA",
+      "detail": "Charla sobre Gemini Notebook aplicado a empresas, con demos en directo. 17 pases en dos días en el Palacio de Congresos de Granada."
+    },
+    "en": {
+      "text": "Speaker · 4th Artificial Intelligence Congress of Andalusia",
+      "type": "TALK",
+      "detail": "Talk on Gemini Notebook for businesses, with live demos. 17 sessions over two days at the Granada Congress Centre."
     }
   },
   {

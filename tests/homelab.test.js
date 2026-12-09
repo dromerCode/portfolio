@@ -30,14 +30,16 @@ test('timelineRowHTML shows the detail line when present', () => {
   assert.doesNotMatch(timelineRowHTML({ ...entry, es: { text: 'x', type: 'y' } }, 'es'), /timeline__detail/);
 });
 
-test('homelab lists the requested services', () => {
+test('homelab lists the requested services, without download tools', () => {
   const ids = json('site/data/homelab.json').services.map((s) => s.id);
-  assert.deepEqual(ids, ['npm', 'jellyfin', 'qbittorrent', 'arr', 'rensaio', 'kavita', 'adguard', 'filebrowser', 'subtrack']);
+  assert.deepEqual(ids, ['npm', 'jellyfin', 'kavita', 'adguard', 'filebrowser', 'vaultwarden', 'pocketpanel', 'subtrack']);
+  const text = read('site/data/homelab.json') + read('site/data/pichaflix.json') + read('site/i18n/es.json') + read('site/i18n/en.json');
+  assert.doesNotMatch(text, /qbittorrent|sonarr|radarr|seerr|rensai/i);
 });
 
-test('pichaflix has pipeline steps and storage, and is no longer a project', () => {
+test('pichaflix has steps and storage, and is no longer a project', () => {
   const p = json('site/data/pichaflix.json');
-  assert.ok(p.steps.length >= 5);
+  assert.deepEqual(p.steps.map((s) => s.es.title), ['REPRODUCCIÓN', 'USUARIOS Y ACCESO', 'MONITORIZACIÓN']);
   assert.ok(p.storage.length >= 4);
   assert.ok(!json('site/data/projects.json').some((x) => x.id === 'pichaflix'));
 });

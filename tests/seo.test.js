@@ -20,9 +20,9 @@ test('sitemap lists every view', () => {
 
 test('profile photo has a small srcset variant and loads with high priority', () => {
   const html = read('index.html');
-  const img = html.match(/<img class="photo__img photo__img--real"[^>]*>/)[0];
+  const img = html.match(/<img class="photo__img"[^>]*>/)[0];
   assert.match(img, /fetchpriority="high"/);
-  assert.match(img, /srcset="\/assets\/img\/foto-400\.webp 400w, \/assets\/img\/foto\.webp 800w"/);
+  assert.match(img, /srcset="\/assets\/img\/foto-400\.webp 400w, \/assets\/img\/foto\.webp 520w"/);
   assert.match(img, /sizes="/);
   assert.ok(existsSync(new URL('../site/assets/img/foto-400.webp', import.meta.url)));
 });

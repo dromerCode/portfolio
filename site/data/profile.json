@@ -1,36 +1,4 @@
 {
-  "skills": [
-    {
-      "level": "main",
-      "es": "FRONTEND",
-      "en": "FRONTEND"
-    },
-    {
-      "level": "main",
-      "es": "LINUX",
-      "en": "LINUX"
-    },
-    {
-      "level": "main",
-      "es": "DEVOPS",
-      "en": "DEVOPS"
-    },
-    {
-      "level": "learning",
-      "es": "BBDD",
-      "en": "DATABASES"
-    },
-    {
-      "level": "secondary",
-      "es": "BACKEND",
-      "en": "BACKEND"
-    },
-    {
-      "level": "secondary",
-      "es": "JAVA",
-      "en": "JAVA"
-    }
-  ],
   "cv": {
     "es": "/assets/cv/cv-es.pdf",
     "en": "/assets/cv/cv-en.pdf"

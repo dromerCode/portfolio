@@ -18,7 +18,6 @@ const COMMANDS = {
   linkedin: [],
   mail: ['email'],
   lang: ['idioma'],
-  foto: ['photo'],
   sonido: ['sound'],
   whoami: [],
   neofetch: ['fetch'],
@@ -52,7 +51,6 @@ const T = {
       '  cv                    descargar el CV',
       '  github · linkedin · mail   abrir enlace',
       '  lang es|en            cambiar idioma',
-      '  foto                  cambiar foto real/anime',
       '  sonido [on|off]       efectos de sonido',
       '  whoami                quién soy',
       '  neofetch              info del sistema',
@@ -66,7 +64,6 @@ const T = {
     open: (n) => `abriendo ${n}…`,
     lang: 'uso: lang es|en',
     langOk: (l) => `idioma: ${l}`,
-    photo: 'foto cambiada',
     sound: (on) => `sonido: ${on ? 'ON' : 'OFF'}`,
     whoami: ['Daniel Romero Cózar · @dromerCode', 'Junior Web Developer · 2º DAW · España'],
     neofetch: fetchLines([
@@ -94,7 +91,6 @@ const T = {
       '  cv                    download the CV',
       '  github · linkedin · mail   open link',
       '  lang es|en            switch language',
-      '  photo                 switch real/anime photo',
       '  sound [on|off]        sound effects',
       '  whoami                who am I',
       '  neofetch              system info',
@@ -108,7 +104,6 @@ const T = {
     open: (n) => `opening ${n}…`,
     lang: 'usage: lang es|en',
     langOk: (l) => `language: ${l}`,
-    photo: 'photo switched',
     sound: (on) => `sound: ${on ? 'ON' : 'OFF'}`,
     whoami: ['Daniel Romero Cózar · @dromerCode', 'Junior Web Developer · 2nd year DAW · Spain'],
     neofetch: fetchLines([
@@ -153,7 +148,6 @@ export function runCommand(raw, lang, state = {}) {
     case 'lang':
       if (arg !== 'es' && arg !== 'en') return result([t.lang], null, true);
       return result([t.langOk(arg)], { type: 'lang', lang: arg });
-    case 'foto': return result([t.photo], { type: 'photo' });
     case 'sonido': {
       const on = arg === 'on' ? true : arg === 'off' ? false : !state.sound;
       return result([t.sound(on)], { type: 'sound', on });

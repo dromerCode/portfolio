@@ -27,55 +27,16 @@
       }
     },
     {
-      "id": "qbittorrent",
-      "es": {
-        "name": "QBITTORRENT",
-        "role": "TRANSFERENCIAS",
-        "desc": "Gestor de transferencias del servidor, integrado con la automatización de la biblioteca multimedia."
-      },
-      "en": {
-        "name": "QBITTORRENT",
-        "role": "TRANSFERS",
-        "desc": "Transfer manager for the server, integrated with the media library automation."
-      }
-    },
-    {
-      "id": "arr",
-      "es": {
-        "name": "STACK ARR",
-        "role": "AUTOMATIZACIÓN",
-        "desc": "Sonarr y Radarr: mantienen la biblioteca de series y películas al día y la organizan sola, con nombres y carpetas coherentes. Más detalle abajo, en Pichaflix."
-      },
-      "en": {
-        "name": "ARR STACK",
-        "role": "AUTOMATION",
-        "desc": "Sonarr and Radarr: keep the shows and movies library up to date and organise it automatically, with consistent names and folders. More below, in Pichaflix."
-      }
-    },
-    {
-      "id": "rensaio",
-      "es": {
-        "name": "RENSAIŌ",
-        "role": "MANGA",
-        "desc": "Sigue mis series de manga, descarga los capítulos nuevos y los deja organizados en la biblioteca."
-      },
-      "en": {
-        "name": "RENSAIŌ",
-        "role": "MANGA",
-        "desc": "Tracks my manga series, downloads new chapters and keeps them organised in the library."
-      }
-    },
-    {
       "id": "kavita",
       "es": {
         "name": "KAVITA",
         "role": "LECTURA",
-        "desc": "Lector web de libros, cómics y manga, con la biblioteca que alimenta Rensaiō."
+        "desc": "Lector web de libros, cómics y manga, con biblioteca organizada y metadatos automáticos."
       },
       "en": {
         "name": "KAVITA",
         "role": "READING",
-        "desc": "Web reader for books, comics and manga, using the library that Rensaiō keeps up to date."
+        "desc": "Web reader for books, comics and manga, with an organised library and automatic metadata."
       }
     },
     {
@@ -102,6 +63,32 @@
         "name": "FILE BROWSER",
         "role": "FILES",
         "desc": "My private cloud: web access to my files to upload, download and share them from anywhere."
+      }
+    },
+    {
+      "id": "vaultwarden",
+      "es": {
+        "name": "VAULTWARDEN",
+        "role": "CONTRASEÑAS",
+        "desc": "Gestor de contraseñas autoalojado (compatible con Bitwarden), con HTTPS y registro cerrado."
+      },
+      "en": {
+        "name": "VAULTWARDEN",
+        "role": "PASSWORDS",
+        "desc": "Self-hosted password manager (Bitwarden compatible), behind HTTPS with sign-ups closed."
+      }
+    },
+    {
+      "id": "pocketpanel",
+      "es": {
+        "name": "POCKETPANEL",
+        "role": "APP PROPIA",
+        "desc": "Mi panel para el móvil (FastAPI + PWA): estado del servidor, contenedores, terminal y avisos push."
+      },
+      "en": {
+        "name": "POCKETPANEL",
+        "role": "OWN APP",
+        "desc": "My phone panel (FastAPI + PWA): server status, containers, terminal and push alerts."
       }
     },
     {

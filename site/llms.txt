@@ -1,10 +1,10 @@
 # Daniel Romero Cózar · Junior Web Developer
 
-> Portfolio of Daniel Romero Cózar (@dromerCode), Junior Web Developer and 2nd-year DAW student in Spain. React, TypeScript, Java/Spring Boot, Linux and self-hosting. Available for work and projects. The site is in Spanish and English.
+> Portfolio of Daniel Romero Cózar (@dromerCode), Junior Web Developer and 2nd-year DAW student in Spain. React, TypeScript, Java/Spring Boot, Linux and self-hosting. Speaker at the 4th AI Congress of Andalusia (2026). Available for work and projects. The site is in Spanish and English.
 
 ## Views
 
-- [Inicio / About](https://portfolio.pichahouse.es/): profile, focus areas and CV
+- [Inicio / About](https://portfolio.pichahouse.es/): profile, featured talk and CV
 - [Proyectos / Projects](https://portfolio.pichahouse.es/proyectos): selected projects with what was built and learned
 - [Stack](https://portfolio.pichahouse.es/stack): technologies and timeline
 - [Homelab](https://portfolio.pichahouse.es/homelab): self-hosted Linux server with Docker

@@ -30,13 +30,13 @@ test('empty input does nothing', () => {
   assert.deepEqual(runCommand('   ', 'es'), { out: [], action: null, error: false });
 });
 
-test('lang, sound, photo, cv, links, clear and exit', () => {
+test('lang, sound, cv, links, clear and exit', () => {
   assert.deepEqual(runCommand('lang en', 'es').action, { type: 'lang', lang: 'en' });
   assert.equal(runCommand('lang fr', 'es').error, true);
   assert.deepEqual(runCommand('sonido on', 'es').action, { type: 'sound', on: true });
   assert.deepEqual(runCommand('sound off', 'en').action, { type: 'sound', on: false });
   assert.deepEqual(runCommand('sound', 'en', { sound: true }).action, { type: 'sound', on: false });
-  assert.deepEqual(runCommand('foto', 'es').action, { type: 'photo' });
+  assert.equal(runCommand('foto', 'es').error, true);
   assert.deepEqual(runCommand('cv', 'es').action, { type: 'cv' });
   assert.equal(runCommand('github', 'es').action.type, 'open');
   assert.match(runCommand('github', 'es').action.url, /^https:\/\/github\.com\/dromerCode$/);

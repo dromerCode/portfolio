@@ -1,7 +1,5 @@
-import { readPhoto, savePhoto, nextPhoto } from './photo.js';
 import { pickLang, readStoredLang, saveLang, applyTranslations } from './i18n.js';
-import { yearsSince, projectCardHTML, timelineRowHTML, pickCv, serviceCardHTML, stepHTML, storageRowHTML, stackGroupHTML, escapeHTML } from './render.js';
-import { radarSVG, radarListHTML } from './radar.js';
+import { projectCardHTML, timelineRowHTML, pickCv, serviceCardHTML, stepHTML, storageRowHTML, stackGroupHTML, escapeHTML } from './render.js';
 import { startRouter } from './router.js';
 import { shouldBoot, markBooted, runBoot } from './boot.js';
 import { scramble, countUp, typeText } from './fx.js';
@@ -15,7 +13,7 @@ const storage = (() => {
   try { return window.localStorage; } catch { return undefined; }
 })();
 
-const state = { lang: 'es', dicts: {}, data: null, seq: 0, photo: 'real', view: null };
+const state = { lang: 'es', dicts: {}, data: null, seq: 0, view: null };
 const sound = createSound(readSound(storage));
 let router = null;
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,8 +44,6 @@ async function loadData() {
 function renderData(lang, dict) {
   const { profile, projects, timeline, homelab, pichaflix, stack } = state.data;
   $('#stack-grid').innerHTML = stack.map((g) => stackGroupHTML(g, lang)).join('');
-  $('#radar').innerHTML = radarSVG(profile.skills, lang);
-  $('#radar-list').innerHTML = radarListHTML(profile.skills, lang);
   const repoLabel = dict['project.repo'] ?? 'REPO →';
   $('#projects-grid').innerHTML = projects.map((p, i) => projectCardHTML(p, lang, i, repoLabel)).join('');
   $('#timeline-body').innerHTML = timeline.map((e) => timelineRowHTML(e, lang)).join('');
@@ -68,18 +64,6 @@ function renderData(lang, dict) {
   }
 }
 
-function applyPhoto(photo) {
-  const box = $('.photo');
-  const btn = $('#photo-toggle');
-  const anime = photo === 'anime';
-  box.dataset.photo = photo;
-  btn.setAttribute('aria-pressed', String(anime));
-  const dict = state.dicts[state.lang] ?? {};
-  btn.title = dict[anime ? 'photo.show.real' : 'photo.show.anime'] ?? btn.title;
-  btn.setAttribute('aria-label', dict['photo.toggle'] ?? btn.getAttribute('aria-label'));
-  box.setAttribute('aria-label', dict[anime ? 'photo.alt.anime' : 'photo.alt'] ?? box.getAttribute('aria-label'));
-  state.photo = photo;
-}
 
 async function setLang(lang) {
   const seq = ++state.seq;
@@ -99,7 +83,6 @@ async function setLang(lang) {
   if (desc && dict['meta.desc']) desc.content = dict['meta.desc'];
   $('#lang-toggle').dataset.lang = lang;
   state.lang = lang;
-  applyPhoto(state.photo);
   if (state.data) renderData(lang, dict);
   if (state.view) {
     updateChrome(state.view);
@@ -147,15 +130,6 @@ function playTerminal() {
   typeText($('#term'), text);
 }
 
-function switchPhoto() {
-  const next = nextPhoto(state.photo);
-  savePhoto(storage, next);
-  const box = $('.photo');
-  box.classList.remove('is-switching');
-  void box.offsetWidth; // reinicia la animación si se pulsa seguido
-  box.classList.add('is-switching');
-  applyPhoto(next);
-}
 
 let toastTimer = 0;
 function toast(key) {
@@ -206,7 +180,6 @@ function runAction(action) {
       else window.open(action.url, '_blank', 'noopener');
       break;
     case 'lang': saveLang(storage, action.lang); setLang(action.lang); break;
-    case 'photo': switchPhoto(); break;
     case 'sound': setSound(action.on); break;
   }
 }
@@ -220,20 +193,8 @@ function onEnter(view, section) {
   if (view === 'contacto') playTerminal();
 }
 
-function fillYears() {
-  for (const el of document.querySelectorAll('[data-years-since]')) {
-    const [year, month] = el.dataset.yearsSince.split('-').map(Number);
-    el.textContent = `${yearsSince(year, month)}+`;
-  }
-}
 
 async function init() {
-  fillYears();
-  applyPhoto(readPhoto(storage));
-  $('#photo-toggle').addEventListener('click', () => switchPhoto());
-  $('.photo').addEventListener('animationend', (e) => {
-    if (e.animationName === 'photo-glitch') e.currentTarget.classList.remove('is-switching');
-  });
   $('#sound-toggle').addEventListener('click', () => setSound(!sound.enabled));
   setSound(sound.enabled, { quiet: true });
   const terminal = createTerminal({ lang: () => state.lang, sound, state: () => ({ sound: sound.enabled }), onAction: runAction });
