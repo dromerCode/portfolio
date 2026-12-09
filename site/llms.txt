@@ -4,7 +4,7 @@
 
 ## Views
 
-- [Inicio / About](https://portfolio.pichahouse.es/): profile, featured talk and CV
+- [Inicio / About](https://portfolio.pichahouse.es/): profile, focus areas, featured talk and CV
 - [Proyectos / Projects](https://portfolio.pichahouse.es/proyectos): selected projects with what was built and learned
 - [Stack](https://portfolio.pichahouse.es/stack): technologies and timeline
 - [Homelab](https://portfolio.pichahouse.es/homelab): self-hosted Linux server with Docker

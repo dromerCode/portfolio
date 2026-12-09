@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { projectCardHTML } from '../site/js/render.js';
+import { radarSVG, radarListHTML, levelValue } from '../site/js/radar.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const html = read('site/index.html');
@@ -49,10 +50,22 @@ test('every project has media and a learned line in both languages', () => {
   }
 });
 
-// 6 · el radar de skills se sustituye por la ponencia
-test('home features the AI congress talk instead of a skills radar', () => {
-  assert.doesNotMatch(html, /id="radar"|radar\.caption/);
-  assert.match(html, /<div class="dossier__talk">[\s\S]*?<use href="#i-mic"\/>/);
+// 6 · radar sin porcentajes
+test('radar uses focus levels, not percentages', () => {
+  assert.ok(levelValue('main') > levelValue('secondary') && levelValue('secondary') > levelValue('learning'));
+  assert.equal(levelValue('nonsense'), 0);
+  const skills = json('site/data/profile.json').skills;
+  for (const s of skills) assert.ok(['main', 'secondary', 'learning'].includes(s.level), s.es);
+  const list = radarListHTML(skills, 'es');
+  assert.doesNotMatch(list, /\/100/);
+  assert.match(list, /FRONTEND: principal/);
+  assert.doesNotMatch(radarSVG(skills, 'en'), /NaN/);
+  assert.match(html, /data-i18n="radar\.caption"/);
+});
+
+// 6b · ponencia destacada en la columna lateral
+test('home features the AI congress talk in the side column', () => {
+  assert.match(html, /<div class="box side-box dossier__talk">[\s\S]*?<use href="#i-mic"\/>/);
   assert.match(html, /<symbol id="i-mic"/);
   for (const lang of ['es', 'en']) {
     const d = json(`site/i18n/${lang}.json`);

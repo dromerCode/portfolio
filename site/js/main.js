@@ -1,4 +1,5 @@
 import { pickLang, readStoredLang, saveLang, applyTranslations } from './i18n.js';
+import { radarSVG, radarListHTML } from './radar.js';
 import { projectCardHTML, timelineRowHTML, pickCv, serviceCardHTML, stepHTML, storageRowHTML, stackGroupHTML, escapeHTML } from './render.js';
 import { startRouter } from './router.js';
 import { shouldBoot, markBooted, runBoot } from './boot.js';
@@ -44,6 +45,8 @@ async function loadData() {
 function renderData(lang, dict) {
   const { profile, projects, timeline, homelab, pichaflix, stack } = state.data;
   $('#stack-grid').innerHTML = stack.map((g) => stackGroupHTML(g, lang)).join('');
+  $('#radar').innerHTML = radarSVG(profile.skills, lang);
+  $('#radar-list').innerHTML = radarListHTML(profile.skills, lang);
   const repoLabel = dict['project.repo'] ?? 'REPO →';
   $('#projects-grid').innerHTML = projects.map((p, i) => projectCardHTML(p, lang, i, repoLabel)).join('');
   $('#timeline-body').innerHTML = timeline.map((e) => timelineRowHTML(e, lang)).join('');

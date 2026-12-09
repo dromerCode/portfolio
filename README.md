@@ -10,7 +10,7 @@ A bilingual (Spanish / English) single-page app styled as a sci-fi "dev dossier"
 
 ## What's inside
 
-- **Profile:** role, quick stats, featured talk at the 4th AI Congress of Andalusia, availability and CV download.
+- **Profile:** role, skills focus radar, quick stats, featured talk at the 4th AI Congress of Andalusia, availability and CV download.
 - **Projects:** pocketpanel, subtrack, tabmon and a CI/CD pipeline, each with a screenshot or real snippet and what I learned.
 - **Homelab and Pichaflix:** the services I run at home and how my private streaming platform is served, secured and monitored.
 - **Experience and education**, and a contact section.
@@ -30,6 +30,7 @@ Plain **HTML, CSS and JavaScript (ES modules)**, no framework and no build step.
 
 - Texts live in `site/i18n/{es,en}.json` and are applied through `data-i18n` attributes. The language follows the browser and is remembered in `localStorage`.
 - Projects, homelab, timeline and stack are JSON files in `site/data/` rendered by small functions in `site/js/render.js`. Everything coming from JSON is HTML-escaped.
+- The skills radar is an SVG generated in `site/js/radar.js`.
 - A tiny router (`site/js/router.js`) uses the History API: every view lives in `index.html` and the router shows one at a time. Transitions use the View Transitions API with a CSS fallback.
 - Pure logic (routes, commands, shortcuts, text effects) is kept apart from the DOM code so it can be unit-tested.
 - Fonts (Orbitron, Share Tech Mono) are self-hosted. Icons are an inline SVG sprite.
@@ -40,7 +41,7 @@ Plain **HTML, CSS and JavaScript (ES modules)**, no framework and no build step.
 site/            everything that gets published
   index.html
   css/style.css
-  js/            main.js · router.js · render.js · i18n.js
+  js/            main.js · router.js · render.js · radar.js · i18n.js
                  boot.js · fx.js · pointer.js · terminal.js · commands.js · keys.js · sound.js
   i18n/          es.json · en.json
   data/          profile · projects · homelab · pichaflix · timeline · stack
