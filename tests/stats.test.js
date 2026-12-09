@@ -34,10 +34,11 @@ test('nothing claims tabmon is published on the AUR (not released yet)', () => {
   for (const f of files) assert.doesNotMatch(read(f), /\bAUR\b/i, f);
 });
 
-test('stats are checkable facts: public projects, containers, talk and English', () => {
+test('stats are checkable facts: public projects, containers, languages and English', () => {
   const projects = JSON.parse(read('site/data/projects.json'));
   assert.match(html, new RegExp(`<dt class="stat__value">${projects.length}<\\/dt>\\s*<dd class="stat__label" data-i18n="stats\\.projects">PROYECTOS PÚBLICOS<`));
   assert.match(html, /<dt class="stat__value">40\+<\/dt>\s*<dd class="stat__label" data-i18n="stats\.containers">/);
-  assert.match(html, /<dt class="stat__value">1<\/dt>\s*<dd class="stat__label" data-i18n="stats\.talks">/);
+  assert.match(html, /<dt class="stat__value">5<\/dt>\s*<dd class="stat__label" data-i18n="stats\.languages">/);
+  assert.doesNotMatch(html, /stats\.talks/);
   assert.equal(JSON.parse(read('site/i18n/en.json'))['stats.projects'], 'PUBLIC PROJECTS');
 });

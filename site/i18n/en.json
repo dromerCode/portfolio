@@ -62,10 +62,10 @@
   "toast.sound.on": "SOUND ON",
   "toast.sound.off": "SOUND OFF",
   "stats.containers": "CONTAINERS IN PRODUCTION",
-  "stats.talks": "CONGRESS TALK",
   "talk.k": "SPEAKER",
   "talk.title": "4TH AI CONGRESS OF ANDALUSIA",
   "talk.text": "Talk on Gemini Notebook for businesses, with live demos. 17 sessions over two days for companies and experts.",
   "talk.meta": "GRANADA · OCTOBER 2026",
-  "radar.caption": "FOCUS AREAS"
+  "radar.caption": "FOCUS AREAS",
+  "stats.languages": "LANGUAGES IN REAL PROJECTS"
 }
