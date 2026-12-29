@@ -32,14 +32,17 @@ export function projectCardHTML(project, lang, index, repoLabel) {
   const num = String(index + 1).padStart(2, '0');
   const tags = (project.tags ?? []).map((tag) => `<li class="tag">${escapeHTML(tag)}</li>`).join('');
   const url = safeUrl(project.repo);
-  const link = url
-    ? `<a class="proj__link" href="${escapeHTML(url)}" target="_blank" rel="noopener">${escapeHTML(repoLabel)}</a>`
-    : '';
+  const to = url ? `href="${escapeHTML(url)}" target="_blank" rel="noopener"` : '';
+  const link = url ? `<a class="proj__link" ${to}>${escapeHTML(repoLabel)}</a>` : '';
+  const title = url ? `<a ${to}>${escapeHTML(t.title)}</a>` : escapeHTML(t.title);
+  const media = mediaHTML(project.media, lang);
+  // Fuera del tabulador: con el teclado ya se llega por el nombre y por «Ver repo»
+  const shot = url && media ? `<a class="proj__shot" ${to} tabindex="-1">${media}</a>` : media;
   const learned = t.learned ? `<p class="proj__learned">${escapeHTML(t.learned)}</p>` : '';
   return `<article class="box proj">
-  ${mediaHTML(project.media, lang)}
+  ${shot}
   <span class="proj__cat">#${num} · ${escapeHTML(t.category)}</span>
-  <h3 class="proj__title">${escapeHTML(t.title)}</h3>
+  <h3 class="proj__title">${title}</h3>
   <p class="proj__desc">${escapeHTML(t.desc)}</p>
   ${learned}
   <ul class="proj__tags">${tags}</ul>

@@ -34,11 +34,30 @@ test('safeUrl only allows https', () => {
 test('projectCardHTML renders number, category, title, desc, tags and repo link', () => {
   const html = projectCardHTML(project, 'en', 0, 'VIEW REPO →');
   assert.match(html, /#01 · HOMELAB/);
-  assert.match(html, /<h3 class="proj__title">PICHAFLIX<\/h3>/);
+  assert.match(html, /<h3 class="proj__title">.*PICHAFLIX.*<\/h3>/);
   assert.match(html, /Media server/);
   assert.match(html, /<li class="tag">DOCKER<\/li>/);
   assert.match(html, /href="https:\/\/github.com\/dromerCode\/x"/);
   assert.match(html, /VIEW REPO →/);
+});
+
+test('projectCardHTML: the name and the media open the repo too, whatever the media is', () => {
+  const to = 'href="https:\\/\\/github\\.com\\/dromerCode\\/x" target="_blank" rel="noopener"';
+  const medias = {
+    img: [{ type: 'img', src: '/a.webp', es: 'Captura' }, '<img '],
+    video: [{ type: 'video', src: '/a.mp4', es: 'Vídeo' }, '<video '],
+    code: [{ type: 'code', text: '$ x' }, '<pre '],
+  };
+  for (const [type, [media, tag]] of Object.entries(medias)) {
+    const html = projectCardHTML({ ...project, media }, 'es', 0, 'REPO');
+    assert.match(html, new RegExp(`<h3 class="proj__title"><a ${to}>PICHAFLIX</a></h3>`), type);
+    // Fuera del tabulador: con el teclado ya se llega por el nombre y por «Ver repo»
+    assert.match(html, new RegExp(`<a class="proj__shot" ${to} tabindex="-1">${tag}`), type);
+  }
+});
+
+test('projectCardHTML without media does not leave an empty link', () => {
+  assert.doesNotMatch(projectCardHTML(project, 'es', 0, 'REPO'), /proj__shot/);
 });
 
 test('projectCardHTML escapes content from JSON', () => {
@@ -51,7 +70,11 @@ test('projectCardHTML escapes content from JSON', () => {
 });
 
 test('projectCardHTML omits link when repo is missing or unsafe', () => {
-  assert.doesNotMatch(projectCardHTML({ ...project, repo: null }, 'es', 0, 'REPO'), /<a /);
+  const media = { type: 'img', src: '/a.webp', es: 'Captura' };
+  const html = projectCardHTML({ ...project, repo: null, media }, 'es', 0, 'REPO');
+  assert.doesNotMatch(html, /<a /);
+  assert.match(html, /<h3 class="proj__title">PICHAFLIX<\/h3>/);
+  assert.match(html, /<img class="proj__media"/);
   assert.doesNotMatch(projectCardHTML({ ...project, repo: 'javascript:alert(1)' }, 'es', 0, 'REPO'), /<a /);
 });
 

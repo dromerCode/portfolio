@@ -144,12 +144,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--led); outline-o
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
 .proj { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
 .proj__media { display: block; width: calc(100% + 28px); height: 190px; margin: -14px -14px 4px; border-bottom: 1.5px solid var(--c); }
+.proj__shot { display: block; margin: -14px -14px 4px; text-decoration: none; }
+.proj__shot .proj__media { width: 100%; margin: 0; }
 img.proj__media { object-fit: cover; object-position: top left; }
 video.proj__media { object-fit: cover; object-position: center; background: #0b0c0e; }
 .proj__code { box-sizing: border-box; margin-top: -14px; padding: 12px 14px; background: #121217; font-family: var(--mono); font-size: 11.5px; line-height: 1.55; color: var(--led); white-space: pre; overflow: auto; }
 .proj__learned { margin: 0; padding-left: 10px; border-left: 2px solid var(--purple); font-size: 12px; line-height: 1.5; color: var(--dim-text); }
 .proj__cat { font-size: 10px; letter-spacing: .15em; color: var(--dim-text); }
 .proj__title { font-family: var(--display); font-weight: 800; font-size: 16px; margin: 0; }
+.proj__title a { padding: 4px 0; text-decoration: none; }
 .proj__desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--txt); flex: 1; }
 .proj__tags { display: flex; gap: 5px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
 .tag { border: 1px solid var(--dim); padding: 1px 7px; font-size: 10px; }
@@ -488,7 +491,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 /* Enlaces de repo */
 .proj__link { position: relative; text-decoration: none; }
 .proj__link::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 1px; background: currentColor; transform-origin: left; transition: transform .25s; }
-.proj__link:hover { color: var(--led); }
+.proj__link:hover, .proj__title a:hover, .proj:has(.proj__shot:hover) .proj__title a { color: var(--led); }
 .proj__link:hover::after { transform: scaleX(0); transform-origin: right; }
 
 /* ===== v2.2: terminal, atajos, overdrive y sonido ===== */
