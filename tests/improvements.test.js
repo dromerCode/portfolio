@@ -106,8 +106,8 @@ test('repo README describes the project with a screenshot', () => {
 });
 
 // 10 · proyectos de clase en formación
-test('projects are pocketpanel, subtrack, tabmon and cicd; DAW lists class stack without weak examples', () => {
-  assert.deepEqual(json('site/data/projects.json').map((p) => p.id), ['pocketpanel', 'subtrack', 'tabmon', 'cicd']);
+test('projects are pocketpanel, mangado, subtrack, tabmon and cicd; DAW lists class stack without weak examples', () => {
+  assert.deepEqual(json('site/data/projects.json').map((p) => p.id), ['pocketpanel', 'mangado', 'subtrack', 'tabmon', 'cicd']);
   const daw = json('site/data/timeline.json')[0];
   for (const lang of ['es', 'en']) {
     assert.doesNotMatch(daw[lang].detail, /juegoNaves|desde cero|from scratch/);

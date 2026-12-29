@@ -31,6 +31,37 @@
     }
   },
   {
+    "id": "mangado",
+    "tags": [
+      "FASTAPI",
+      "SQLITE",
+      "VANILLA JS",
+      "PWA"
+    ],
+    "repo": "https://github.com/dromerCode/mangado",
+    "es": {
+      "category": "SELF-HOSTED",
+      "title": "MANGADÕ",
+      "desc": "App para saber qué manga tengo y cuál quiero, sobre todo cuando estoy en la tienda. Se escanea el código de barras con el móvil o se escribe «Frieren 7», y contesta al momento. En el PC, la colección es una estantería en 3D.",
+      "learned": "Qué hice: pensarla para usarla yo y quitarle todo lo que sobraba. Por dentro: libros en 3D solo con CSS, escáner en el navegador, lista a mano aunque no haya cobertura y pruebas automáticas que la recorren entera en cada cambio."
+    },
+    "en": {
+      "category": "SELF-HOSTED",
+      "title": "MANGADÕ",
+      "desc": "App that tells me which manga I own and which I want, mostly when I'm standing in the shop. Scan the barcode with your phone or type “Frieren 7” and it answers right away. On a computer, the collection is a 3D bookshelf.",
+      "learned": "What I did: design it around my own use and cut everything it didn't need. Under the hood: 3D books in plain CSS, a barcode scanner in the browser, a list that still works without signal, and automated tests that walk through the whole app on every change."
+    },
+    "media": {
+      "type": "video",
+      "src": "/assets/video/mangado.mp4",
+      "poster": "/assets/img/mangado.webp",
+      "width": 960,
+      "height": 540,
+      "es": "MangaDõ en el PC: se recorre la estantería en 3D, se abre Frieren y se apunta el tomo 7, que falta",
+      "en": "MangaDõ on a computer: browsing the 3D bookshelf, opening Frieren and marking the missing volume 7 as wanted"
+    }
+  },
+  {
     "id": "subtrack",
     "tags": [
       "SPRING BOOT",

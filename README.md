@@ -11,7 +11,7 @@ A bilingual (Spanish / English) single-page app styled as a sci-fi "dev dossier"
 ## What's inside
 
 - **Profile:** role, skills focus radar, quick stats, featured talk at the 4th AI Congress of Andalusia, availability and CV download.
-- **Projects:** pocketpanel, subtrack, tabmon and a CI/CD pipeline, each with a screenshot or real snippet and what I learned.
+- **Projects:** pocketpanel, mangado, subtrack, tabmon and a CI/CD pipeline, each with a screenshot or real snippet and what I learned.
 - **Homelab and Pichaflix:** the services I run at home and how my private streaming platform is served, secured and monitored.
 - **Experience and education**, and a contact section.
 
